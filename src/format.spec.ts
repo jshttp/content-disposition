@@ -74,6 +74,16 @@ describe('format(obj)', function () {
     );
   });
 
+  it('should replace lone surrogates with U+FFFD in extended fields', function () {
+    assert.strictEqual(
+      format({
+        type: 'attachment',
+        parameters: { filename: 'a\uD800.pdf' },
+      }),
+      "attachment; filename*=UTF-8''a%EF%BF%BD.pdf",
+    );
+  });
+
   it.each([
     {
       parameters: {
