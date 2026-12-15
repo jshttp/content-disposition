@@ -574,12 +574,23 @@ function qmultipart(str: string): string {
  * Encode a Unicode string for HTTP (RFC 8187).
  */
 export function encodeExtended(str: string): string {
-  const encoded = encodeURIComponent(str).replace(
+  const encoded = encodeUTF8URIComponent(str).replace(
     ENCODE_URL_ATTR_CHAR_REGEXP,
     pencode,
   );
 
   return "UTF-8''" + encoded;
+}
+
+/**
+ * Encode URI component, replacing lone surrogates with U+FFFD on error.
+ */
+function encodeUTF8URIComponent(str: string): string {
+  try {
+    return encodeURIComponent(str);
+  } catch {
+    return encodeURIComponent(str.toWellFormed());
+  }
 }
 
 /**

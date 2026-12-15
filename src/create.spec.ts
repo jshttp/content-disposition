@@ -140,6 +140,13 @@ describe('create(filename)', function () {
         "attachment; filename=\"?'*%().pdf\"; filename*=UTF-8''%E2%82%AC%27%2A%25%28%29.pdf",
       );
     });
+
+    it('should replace lone surrogates with U+FFFD', function () {
+      assert.strictEqual(
+        create('a\uD800b\uDC00.pdf'),
+        'attachment; filename="a?b?.pdf"; filename*=UTF-8\'\'a%EF%BF%BDb%EF%BF%BD.pdf',
+      );
+    });
   });
 
   describe('when "filename" contains hex escape', function () {
