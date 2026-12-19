@@ -380,7 +380,9 @@ function createParameters(
       throw new TypeError('Fallback must be valid US-ASCII: ' + fallback);
     }
 
-    if (fallback === filename) return { filename };
+    if (fallback === filename && !INVALID_FILENAME_REGEXP.test(filename)) {
+      return { filename };
+    }
     return { filename: fallback, 'filename*': encodeExtended(filename) };
   }
 
