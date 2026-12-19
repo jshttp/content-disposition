@@ -240,6 +240,13 @@ describe('create(filename, options)', function () {
         );
       });
 
+      it('should still add filename* when equal to a filename with hex escape', function () {
+        assert.strictEqual(
+          create('the%20plans.pdf', { fallback: 'the%20plans.pdf' }),
+          "attachment; filename=the%20plans.pdf; filename*=UTF-8''the%2520plans.pdf",
+        );
+      });
+
       it('should preserve a posix fallback path', function () {
         assert.strictEqual(
           create('€ rates.pdf', {
